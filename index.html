@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ajwapi | Radek Procházka</title>
+    <meta
+      name="description"
+      content="Vývoj, API a digitální řešení pod značkou ajwapi. Portfolio Radka Procházky."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23000' width='100' height='100' rx='15'/><path d='M25 75L35 30H45L55 75H45L43 65H37L35 75H25ZM38 57H42L40 42L38 57Z' fill='%23FCD34D'/><path d='M60 30H70V55C70 60 72 65 75 67V75C68 73 60 68 60 55V30Z' fill='%23FCD34D'/><circle cx='75' cy='35' r='3' fill='%23FCD34D'/></svg>"
+    />
+    <meta name="theme-color" content="#0d0d0d" />
+    <style>
+      :root {
+        --bg-color: #0d0d0d;
+        --card-bg: #1a1a1a;
+        --text-main: #ffffff;
+        --text-muted: #a1a1a1;
+        --brand-color: #fcd34d;
+        --spacing: 1.25rem;
+        --container-max: 1000px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Layout */
+      .container {
+        max-width: var(--container-max);
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      section {
+        padding: calc(var(--spacing) * 2) 0;
+        border-bottom: 1px solid #222;
+      }
+
+      section:last-child {
+        border-bottom: none;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+      }
+
+      a {
+        color: var(--brand-color);
+        text-decoration: none;
+        transition: opacity 0.18s ease;
+      }
+
+      a:hover {
+        opacity: 0.85;
+      }
+
+      /* Header / Hero */
+      header {
+        text-align: center;
+        padding: calc(var(--spacing) * 3) 0 calc(var(--spacing) * 1.2);
+      }
+
+      .logo-container {
+        margin-top: calc(var(--spacing) * 0.6);
+        margin-bottom: 0.75rem;
+      }
+
+      /* Site logo styling */
+      .logo-container svg.site-logo {
+        width: 120px;
+        height: 120px;
+        display: block;
+        margin: 0 auto;
+        background: #000;
+        border-radius: 15px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        padding: 6px;
+      }
+
+      .brand-name {
+        font-size: 2rem;
+        letter-spacing: -0.5px;
+      }
+
+      .tagline {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-top: 0.35rem;
+      }
+
+      /* Projects Grid */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-top: 1.25rem;
+      }
+
+      .project-card {
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
+          var(--card-bg);
+        padding: 1rem;
+        border-radius: 10px;
+        border: 1px solid #222;
+        transition:
+          transform 0.18s ease,
+          border-color 0.18s ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(252, 211, 77, 0.9);
+      }
+
+      .project-title {
+        font-size: 1.05rem;
+        color: var(--brand-color);
+        margin-bottom: 0.4rem;
+      }
+
+      .project-desc {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+        margin-bottom: 0.8rem;
+      }
+
+      .project-meta {
+        font-size: 0.82rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 0.5rem;
+        color: #8b8b8b;
+        align-items: center;
+      }
+
+      .project-screenshot {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-bottom: 0.65rem;
+        background: #0b0b0b;
+      }
+
+      .project-features {
+        margin: 0.5rem 0 0.8rem 0;
+        padding-left: 1.15rem;
+        color: var(--text-muted);
+      }
+
+      .price {
+        font-weight: 700;
+        color: var(--brand-color);
+      }
+
+      .buy {
+        color: var(--brand-color);
+      }
+
+      /* Contact & Footer */
+      .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 1rem;
+      }
+
+      .contact-item span {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+      }
+
+      footer {
+        padding: calc(var(--spacing) * 1.6) 0;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #666;
+        margin-top: 1.5rem;
+      }
+
+      /* Loading state */
+      .loading {
+        text-align: center;
+        color: var(--text-muted);
+        padding: 1.25rem;
+        grid-column: 1/-1;
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 1000px) {
+        .projects-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 680px) {
+        .brand-name {
+          font-size: 1.6rem;
+        }
+
+        .projects-grid {
+          grid-template-columns: repeat(1, 1fr);
+          gap: 0.75rem;
+        }
+
+        header {
+          padding: calc(var(--spacing) * 2) 0 calc(var(--spacing) * 0.8);
+        }
+
+        .logo-container {
+          margin-top: calc(var(--spacing) * 0.4);
+        }
+
+        .logo-container svg.site-logo {
+          width: 96px;
+          height: 96px;
+          padding: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <div class="logo-container">
+        <svg
+          class="site-logo"
+          width="100"
+          height="100"
+          viewBox="0 0 100 100"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect fill="#000000" width="100" height="100" rx="15"></rect>
+          <path
+            d="M25 75L35 30H45L55 75H45L43 65H37L35 75H25ZM38 57H42L40 42L38 57Z"
+            fill="#FCD34D"
+          ></path>
+          <path
+            d="M60 30H70V55C70 60 72 65 75 67V75C68 73 60 68 60 55V30Z"
+            fill="#FCD34D"
+          ></path>
+          <circle cx="75" cy="35" r="3" fill="#FCD34D"></circle>
+        </svg>
+      </div>
+      <h1 class="brand-name">ajwapi</h1>
+      <p class="tagline">assets JSON wysiwyg api & development</p>
+    </header>
+
+    <div class="container">
+      <section id="about">
+        <h2>O nás</h2>
+        <p style="max-width: 700px; color: var(--text-muted)">
+          Jsem Radek Procházka, freelance vývojář působící pod značkou
+          <strong>ajwapi</strong>. Specializuji se na efektivní backendová a
+          frontendová řešení, práci s daty a vývoj na míru. Tato stránka slouží
+          jako rozcestník mých projektů/produktů a kontaktů.
+        </p>
+      </section>
+
+      <section id="projects">
+        <h2>Projekty</h2>
+        <p class="project-desc">
+          Každý produkt je k dispozici k prodeji; pro více informací napište na
+          <a href="mailto:info@ajwapi.online">info@ajwapi.online</a>. Kterýkoliv
+          produkt mohu upravit na míru podle potřeb.
+        </p>
+        <div id="projects-grid" class="projects-grid">
+          <div class="project-card">
+            <img
+              class="project-screenshot"
+              src="/assets/ajwapi-editor.png"
+              alt="Ajwapi Editor"
+            />
+            <h3 class="project-title">Ajwapi Editor</h3>
+            <p class="project-desc">
+              Moderní editor JSON dat — intuitivní, rychlý a bezpečný nástroj
+              pro správu konfiguračních a obsahových dat bez nutnosti
+              programátorských znalostí.
+            </p>
+
+            <h4 style="margin: 0.6rem 0 0.3rem">Hlavní funkce</h4>
+            <ul class="project-features">
+              <li>Stromové rozhraní pro přehlednou editaci JSON struktur</li>
+              <li>
+                WYSIWYG editor pro delší texty (HTML) a vizuální formátování
+              </li>
+              <li>
+                Asset Browser: nahrávání a vkládání obrázků/souborů (max 10 MB)
+              </li>
+              <li>Import JSON souborů</li>
+              <li>REST API</li>
+              <li>
+                Nasazení na vlastní server nebo hosting dle potřeby zákazníka
+              </li>
+            </ul>
+
+            <h4 style="margin: 0.6rem 0 0.3rem">Rychlý start</h4>
+            <p class="project-desc">
+              Po prvním otevření se zobrazí uvítací obrazovka s unikátním
+              přístupovým odkazem — tento odkaz slouží jako heslo, uložte ho
+              bezpečně. Sdílením odkazu poskytnete přístup dalším uživatelům.
+            </p>
+
+            <h4 style="margin: 0.6rem 0 0.3rem">API</h4>
+            <p
+              class="project-desc"
+              style="font-size: 0.92rem; color: var(--text-muted)"
+            >
+              Přístup k datům přes jednoduché PHP endpointy.
+            </p>
+
+            <h4 style="margin: 0.6rem 0 0.3rem">Poznámky a bezpečnost</h4>
+            <p class="project-desc">
+              API je veřejně přístupné a CORS povolené pro snadnou integraci; v
+              případě potřeby lze přidat autentizaci nebo omezení přístupu.
+              Aplikace neukládá citlivá data uživatele mimo soubory projektu.
+            </p>
+
+            <div class="project-meta">
+              <span class="price">Na dotaz</span>
+              <a
+                href="mailto:info@ajwapi.online?subject=Zájem%20o%20Ajwapi%20Editor"
+                class="buy"
+                >Kontaktovat &rarr;</a
+              >
+            </div>
+          </div>
+
+          <!-- Příklad projektu -->
+          <!-- Pexeso WP plugin -->
+
+          <div class="project-card">
+            <img
+              class="project-screenshot"
+              src="/assets/pexeso-wp.png"
+              alt="Pexeso WP - screenshot"
+            />
+            <h3 class="project-title">pexeso-wp — WordPress plugin</h3>
+            <p class="project-desc">
+              Plugin pro WordPress, který vloží hru pexeso do stránek přes
+              shortcode nebo Gutenberg block.
+            </p>
+            <ul class="project-features">
+              <li>
+                Vytvářejte neomezené množství pexes přímo v administraci
+                WordPressu
+              </li>
+              <li>
+                Nastavitelné obrázky pro každé pexeso a libovolný počet dlaždic
+              </li>
+              <li>Připraveno jako Gutenberg block i klasický shortcode</li>
+              <li>
+                Samotné pexeso je naprogramováno v Reactu — lze použít i mimo
+                WordPress
+              </li>
+            </ul>
+            <div class="project-meta">
+              <span class="price">Na dotaz</span>
+              <a
+                href="mailto:info@ajwapi.online?subject=Zájem%20o%20pexeso-wp"
+                class="buy"
+                >Kontaktovat &rarr;</a
+              >
+            </div>
+          </div>
+          <!-- Shadow Markdown WP plugin -->
+          <div class="project-card">
+            <img
+              class="project-screenshot"
+              src="/assets/markdown-shadow.png"
+              alt="Shadow Markdown WP - screenshot"
+            />
+            <h3 class="project-title">
+              markdown-shadow — Shadow Markdown pro WordPress
+            </h3>
+            <p class="project-desc">
+              Plugin vytvářející stínovou Markdown kopii pro každou stránku,
+              příspěvek, produkt či jiný typ obsahu — optimalizováno pro lepší
+              čitelnost AI roboty a externí nástroje.
+            </p>
+            <ul class="project-features">
+              <li>
+                Automaticky generuje Markdown verzi obsahu při uložení /
+                publikaci
+              </li>
+              <li>
+                Podpora všech registrovaných post typů (pages, posts, products,
+                custom types)
+              </li>
+              <li>
+                Možnost nastavit vlastní pravidla (strip HTML, zachovat alt
+                texty, vložit metadata)
+              </li>
+              <li>
+                Administrace: náhled, ruční regenerace, hromadné přegenerování
+              </li>
+              <li>
+                Volitelný REST endpoint pro přístup k markdown kopiím mimo WP
+              </li>
+            </ul>
+            <div class="project-meta">
+              <span class="price">Na dotaz</span>
+              <a
+                href="mailto:info@ajwapi.online?subject=Zájem%20o%20shadow-md-wp"
+                class="buy"
+                >Kontaktovat &rarr;</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Kontakt</h2>
+        <div class="contact-info">
+          <div class="contact-item">
+            <span>E-mail</span>
+            <a href="mailto:info@ajwapi.online">info@ajwapi.online</a>
+          </div>
+          <div class="contact-item">
+            <span>Telefon</span>
+            <a href="tel:+420728143499">+420 728 143 499</a>
+          </div>
+          <!-- IČO removed from main page; moved to Impressum -->
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Radek Procházka (ajwapi). Všechna práva vyhrazena.</p>
+        <p style="margin-top: 0.5rem">
+          Provozovatel: Radek Procházka. Fyzická osoba podnikající dle
+          živnostenského zákona.<br />
+          Tento web neshromažďuje žádná data (cookies ani formuláře).
+        </p>
+        <p style="margin-top: 0.6rem">
+          <a href="impressum.html">Impressum / Identifikační údaje</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

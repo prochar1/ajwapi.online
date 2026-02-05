@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Impressum | ajwapi</title>
+    <style>
+      :root {
+        --bg: #0d0d0d;
+        --card: #1a1a1a;
+        --text: #fff;
+        --muted: #a1a1a1;
+        --brand: #fcd34d;
+        --spacing: 1.25rem;
+        --max: 1000px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .container {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      header {
+        padding: calc(var(--spacing) * 1.5) 0;
+        text-align: center;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+      h2 {
+        margin-top: 1rem;
+        color: var(--brand);
+      }
+      p,
+      li {
+        color: var(--muted);
+        margin-bottom: 0.6rem;
+      }
+      .card {
+        background: var(--card);
+        padding: 1rem;
+        border-radius: 10px;
+        border: 1px solid #222;
+      }
+      footer {
+        padding: calc(var(--spacing) * 1.2) 0;
+        text-align: center;
+        color: #666;
+        margin-top: 1.25rem;
+      }
+      a {
+        color: var(--brand);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="container">
+      <h1>Impressum</h1>
+      <p style="color: var(--muted)">
+        Identifikační a kontaktní údaje provozovatele webu
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Provozovatel</h2>
+        <p><strong>Jméno:</strong> Radek Procházka</p>
+        <p><strong>IČO:</strong> 87195453</p>
+        <p><strong>Adresa:</strong> Západní 356, Chýně, 25303</p>
+        <p>
+          <strong>Kontakt:</strong>
+          <a href="mailto:info@ajwapi.online">info@ajwapi.online</a> •
+          <a href="tel:+420728143499">+420 728 143 499</a>
+        </p>
+        <p>
+          <strong>Další informace:</strong> Zapsán v živnostenském rejstříku.
+        </p>
+      </section>
+
+      <p style="margin-top: 1rem; text-align: right">
+        <a href="index.html">Zpět na hlavní stránku &rarr;</a>
+      </p>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>&copy; 2026 Radek Procházka (ajwapi)</p>
+      </div>
+    </footer>
+  </body>
+</html>
